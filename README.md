@@ -8,14 +8,16 @@ Abgeleitet vom Fitness-Check Klasse 6 (`../fitness-check-6`): eine Doppelstunde 
 |---|---|---|
 | 1 Liegestütz | Anzahl in 30 s | 20 / 15 / 10 |
 | 2 Sit-ups | Anzahl in 30 s | 27 / 22 / 17 |
-| 3 Rückenheben | Anzahl in 30 s | 26 / 21 / 16 |
-| 4 Seitsprung über die Linie | Anzahl in 30 s | 72 / 60 / 48 |
-| 5 Kniebeugen | Anzahl in 30 s | 32 / 27 / 22 |
-| 6 Schulter-Tippen im Stütz | Tipps in 30 s | 40 / 33 / 26 |
-| 7 Burpees | Anzahl in 30 s | 14 / 11 / 8 |
+| 3 Rückenheben (Kinn über die Faust des Partners) | Anzahl in 30 s | 24 / 19 / 14 |
+| 4 Seitsprung über die Linie (hin und zurück = 1) | Anzahl in 30 s | 36 / 30 / 24 |
+| 5 Kniebeugen (Po tippt an Langbank) | Anzahl in 30 s | 28 / 24 / 20 |
+| 6 Schulter-Tippen im Stütz (rechts + links = 1) | Anzahl in 30 s | 20 / 16 / 13 |
+| 7 Burpees (Klatschen über dem Kopf zählt) | Anzahl in 30 s | 14 / 11 / 8 |
 | 8 Pendellauf 4 × 9 m | s, Lehrer stoppt | 10,2 / 10,8 / 11,5 |
 
 Eigene Richtwerte für 14-jährige Jungen, keine amtliche Tabelle. 0 Punkte nur bei Verweigerung ("x"). Notenschlüssel 32 P: 1 ab 29, 2 ab 26, 3 ab 19,5, 4 ab 13, 5 ab 5,5.
+
+Jede Karte und jeder Laufzettel sagt in einer Zeile, was genau 1 Wiederholung ist. Zählregeln seit 16.12.2026 so gewählt, dass der Partner sie eindeutig sieht oder hört (Faust, Bank, Klatschen).
 
 ## Seiten (Reiter)
 

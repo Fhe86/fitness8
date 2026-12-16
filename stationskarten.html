@@ -25,6 +25,8 @@
 .kzeit{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:64px;padding:4px 10px;border-radius:14px;background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.55);line-height:1}
 .kzeit b{font-size:24px}
 .kzeit span{font-size:10.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;margin-top:2px}
+.eins{display:flex;align-items:center;gap:10px;margin:3.5mm 5mm 0;padding:7px 12px;border-radius:12px;background:var(--t);border:2px solid var(--c);font-size:16px;line-height:1.3;font-weight:600;color:var(--ink)}
+.eins b{flex:0 0 auto;background:var(--c);color:#fff;border-radius:999px;padding:3px 11px;font-size:13.5px;font-weight:800;white-space:nowrap}
 .kmitte{display:grid;grid-template-columns:1.25fr 1fr;gap:5mm;padding:4mm 5mm 0}
 @media (max-width:700px){.kmitte{grid-template-columns:1fr}}
 .fotos{display:flex;gap:3mm;margin:0}
@@ -61,7 +63,23 @@
   .snum{width:36px;height:36px;font-size:20px}
   .ktitel h2{font-size:24px}
   .kzeit b{font-size:20px}
-  .kmitte{padding:4mm 4mm 0;gap:5mm;grid-template-columns:1.35fr 1fr}
+  .eins{margin:3mm 4mm 0;font-size:14px;padding:5px 10px}
+  .fotos figure{aspect-ratio:16/7.4}
+  .fotos.zwei{height:44mm}
+  .fotos.zwei figure{aspect-ratio:auto!important;height:100%}
+  .kmitte{grid-template-columns:1.12fr 1fr!important}
+  .kunten{grid-template-columns:1.3fr 1fr 1fr}
+  .sfoot{display:none}
+  .scard{padding-bottom:1mm}
+  .stufe small{min-height:0}
+  .cardpage{gap:4mm!important}
+  .kopf{padding:2.2mm 4mm}
+  .snum{width:34px;height:34px}
+  .kunten{padding:2.5mm 4mm 1.5mm}
+  .schritte li{font-size:13.5px;line-height:1.3}
+  .sbox p{font-size:12px;line-height:1.3}
+  .eins b{font-size:12px}
+  .kmitte{padding:3mm 4mm 0;gap:5mm;grid-template-columns:1.35fr 1fr}
   .schritte li{font-size:14px;line-height:1.36;grid-template-columns:24px 1fr;gap:8px}
   .schritte li::before{width:24px;height:24px;font-size:12px}
   .schritte{gap:7px}
@@ -83,6 +101,7 @@
   <section class="scard" style="--c:#e0453a;--t:#fdecea">
     <header class="kopf"><div class="snum">1</div>
       <div class="ktitel"><span class="faeh">Kraft Arme</span><h2>Liegestütz</h2></div><div class="kzeit"><b>30</b><span>Sek.</span></div></header>
+    <p class="eins"><b>1 Wdh. =</b><span>Brust berührt die Faust, dann Arme ganz durchgestreckt.</span></p>
     <div class="kmitte">
       <div class="fotos"><figure><img src="bilder/liegestuetz.jpg" alt="Liegestütz: Ausführung" loading="lazy"></figure></div>
       <div class="how"><h3>So geht es</h3><ol class="schritte"><li><span>Hände schulterbreit, Körper gerade wie ein Brett.</span></li><li><span>Runter, bis die Brust die Faust deines Partners berührt.</span></li><li><span>Arme wieder ganz durchstrecken. Das ist eine Wiederholung.</span></li></ol></div>
@@ -97,6 +116,7 @@
   <section class="scard" style="--c:#d9822b;--t:#fcf0e3">
     <header class="kopf"><div class="snum">2</div>
       <div class="ktitel"><span class="faeh">Kraft Bauch</span><h2>Sit-ups</h2></div><div class="kzeit"><b>30</b><span>Sek.</span></div></header>
+    <p class="eins"><b>1 Wdh. =</b><span>Ellbogen berühren die Knie, dann Schultern zurück auf die Matte.</span></p>
     <div class="kmitte">
       <div class="fotos"><figure><img src="bilder/situps.jpg" alt="Sit-ups: Ausführung" loading="lazy"></figure></div>
       <div class="how"><h3>So geht es</h3><ol class="schritte"><li><span>Auf den Rücken legen, Knie anwinkeln.</span></li><li><span>Fingerspitzen an die Schläfen, Ellbogen zeigen zur Seite.</span></li><li><span>Hoch, bis die Ellbogen die Knie berühren, dann wieder ganz ablegen.</span></li></ol></div>
@@ -112,28 +132,30 @@
   <section class="scard" style="--c:#b8860b;--t:#faf3dc">
     <header class="kopf"><div class="snum">3</div>
       <div class="ktitel"><span class="faeh">Kraft Rücken</span><h2>Rückenheben</h2></div><div class="kzeit"><b>30</b><span>Sek.</span></div></header>
+    <p class="eins"><b>1 Wdh. =</b><span>Kinn höher als die Faust, dann Stirn zurück auf die Matte.</span></p>
     <div class="kmitte">
       <div class="fotos"><figure><img src="bilder/ruecken.jpg" alt="Rückenheben: Ausführung" loading="lazy"></figure></div>
-      <div class="how"><h3>So geht es</h3><ol class="schritte"><li><span>Auf den Bauch legen, Fingerspitzen an die Schläfen, Blick zur Matte.</span></li><li><span>Oberkörper heben, bis die Brust klar von der Matte weg ist.</span></li><li><span>Wieder ablegen, bis die Brust die Matte berührt. Das ist eine Wiederholung.</span></li></ol></div>
+      <div class="how"><h3>So geht es</h3><ol class="schritte"><li><span>Auf den Bauch legen, Fingerspitzen an die Schläfen, Blick zur Matte. Die Füße bleiben liegen.</span></li><li><span>Oberkörper heben, bis dein Kinn höher ist als die Faust deines Partners.</span></li><li><span>Wieder ablegen, bis die Stirn die Matte berührt. Das ist eine Wiederholung.</span></li></ol></div>
     </div>
     <div class="kunten">
-      <div class="sbox"><h3>So zählt dein Partner</h3><p>Der Partner hält deine Füße fest und hält eine Hand flach eine Handbreit über die Matte. Es zählt nur, wenn deine Stirn oder Brust die Hand berührt und du dann wieder ganz ablegst.</p></div>
+      <div class="sbox"><h3>So zählt dein Partner</h3><p>Der Partner kniet vor deinem Kopf und stellt eine Faust (Daumen oben) vor dir auf die Matte. Es zählt nur, wenn dein Kinn oben höher ist als seine Faust und deine Stirn unten die Matte berührt.</p></div>
       <div class="sbox warn"><h3>Achtung</h3><p>Langsam und kontrolliert, nicht ins Hohlkreuz schleudern. Der Kopf bleibt in Verlängerung der Wirbelsäule.</p></div>
-      <div class="treppe"><h3>Deine Punkte</h3><div class="stufen"><div class="stufe"><i style="height:18px">1 P</i><small>unter 16</small></div><div class="stufe"><i style="height:28px">2 P</i><small>16 bis 20</small></div><div class="stufe"><i style="height:38px">3 P</i><small>21 bis 25</small></div><div class="stufe top"><i style="height:48px">4 P</i><small>ab 26 Wdh.</small></div></div></div>
+      <div class="treppe"><h3>Deine Punkte</h3><div class="stufen"><div class="stufe"><i style="height:18px">1 P</i><small>unter 14</small></div><div class="stufe"><i style="height:28px">2 P</i><small>14 bis 18</small></div><div class="stufe"><i style="height:38px">3 P</i><small>19 bis 23</small></div><div class="stufe top"><i style="height:48px">4 P</i><small>ab 24 Wdh.</small></div></div></div>
     </div>
     <footer class="sfoot"><span><b>Material:</b> 1 Matte &nbsp;·&nbsp; <b>Gemessen:</b> Anzahl in 30 Sekunden</span><span>Fitness-Check Klasse 8</span></footer>
   </section><hr class="cut">
   <section class="scard" style="--c:#c43d74;--t:#fbe9f1">
     <header class="kopf"><div class="snum">4</div>
       <div class="ktitel"><span class="faeh">Koordination, Tempo</span><h2>Seitsprung über die Linie</h2></div><div class="kzeit"><b>30</b><span>Sek.</span></div></header>
+    <p class="eins"><b>1 Wdh. =</b><span>einmal über die Linie und wieder zurück.</span></p>
     <div class="kmitte">
       <div class="fotos"><figure><img src="bilder/seitsprung.jpg" alt="Seitsprung über die Linie: Ausführung" loading="lazy"></figure></div>
-      <div class="how"><h3>So geht es</h3><ol class="schritte"><li><span>Füße geschlossen neben eine Hallenlinie stellen.</span></li><li><span>Beidbeinig seitlich über die Linie springen und wieder zurück.</span></li><li><span>So schnell wie möglich, die Füße bleiben zusammen.</span></li></ol></div>
+      <div class="how"><h3>So geht es</h3><ol class="schritte"><li><span>Füße geschlossen neben eine Hallenlinie stellen.</span></li><li><span>Beidbeinig seitlich über die Linie springen und wieder zurück.</span></li><li><span>So schnell wie möglich, die Füße bleiben zusammen. Hin und zurück ist eine Wiederholung.</span></li></ol></div>
     </div>
     <div class="kunten">
-      <div class="sbox"><h3>So zählt dein Partner</h3><p>Jede Landung auf der anderen Seite zählt 1. Berührst du die Linie, zählt der Sprung nicht.</p></div>
+      <div class="sbox"><h3>So zählt dein Partner</h3><p>Einmal hin und wieder zurück zählt 1. Der Partner zählt nur, wenn du wieder auf der Startseite landest. Berührst du dabei die Linie, zählt dieser Sprung nicht.</p></div>
       <div class="sbox warn"><h3>Achtung</h3><p>Klein und flach springen, nicht hoch. Das spart Kraft.</p></div>
-      <div class="treppe"><h3>Deine Punkte</h3><div class="stufen"><div class="stufe"><i style="height:18px">1 P</i><small>unter 48</small></div><div class="stufe"><i style="height:28px">2 P</i><small>48 bis 59</small></div><div class="stufe"><i style="height:38px">3 P</i><small>60 bis 71</small></div><div class="stufe top"><i style="height:48px">4 P</i><small>ab 72 Sprünge</small></div></div></div>
+      <div class="treppe"><h3>Deine Punkte</h3><div class="stufen"><div class="stufe"><i style="height:18px">1 P</i><small>unter 24</small></div><div class="stufe"><i style="height:28px">2 P</i><small>24 bis 29</small></div><div class="stufe"><i style="height:38px">3 P</i><small>30 bis 35</small></div><div class="stufe top"><i style="height:48px">4 P</i><small>ab 36 Wdh.</small></div></div></div>
     </div>
     <footer class="sfoot"><span><b>Material:</b> eine Hallenlinie &nbsp;·&nbsp; <b>Gemessen:</b> Anzahl in 30 Sekunden</span><span>Fitness-Check Klasse 8</span></footer>
   </section></div>
@@ -141,28 +163,30 @@
   <section class="scard" style="--c:#2f6bd8;--t:#e7eefc">
     <header class="kopf"><div class="snum">5</div>
       <div class="ktitel"><span class="faeh">Kraft Beine</span><h2>Kniebeugen</h2></div><div class="kzeit"><b>30</b><span>Sek.</span></div></header>
+    <p class="eins"><b>1 Wdh. =</b><span>Po tippt die Bank an, dann oben mit gestreckten Knien stehen.</span></p>
     <div class="kmitte">
       <div class="fotos"><figure><img src="bilder/kniebeuge.jpg" alt="Kniebeugen: Ausführung" loading="lazy"></figure></div>
-      <div class="how"><h3>So geht es</h3><ol class="schritte"><li><span>Füße schulterbreit, Fußspitzen leicht nach außen.</span></li><li><span>Po nach hinten unten, bis die Oberschenkel waagrecht sind. Arme nach vorn.</span></li><li><span>Wieder ganz aufrichten, Knie gestreckt. Das ist eine Wiederholung.</span></li></ol></div>
+      <div class="how"><h3>So geht es</h3><ol class="schritte"><li><span>Mit dem Rücken zur Langbank stellen, Füße schulterbreit, Arme nach vorn.</span></li><li><span>Po nach hinten unten, bis er die Bank kurz antippt. Nicht hinsetzen.</span></li><li><span>Wieder ganz aufrichten, Knie gestreckt. Das ist eine Wiederholung.</span></li></ol></div>
     </div>
     <div class="kunten">
-      <div class="sbox"><h3>So zählt dein Partner</h3><p>Der Partner schaut von der Seite. Es zählt nur, wenn die Oberschenkel unten waagrecht sind und du oben ganz gerade stehst.</p></div>
-      <div class="sbox warn"><h3>Achtung</h3><p>Fersen bleiben am Boden, die Knie zeigen in Richtung Fußspitzen.</p></div>
-      <div class="treppe"><h3>Deine Punkte</h3><div class="stufen"><div class="stufe"><i style="height:18px">1 P</i><small>unter 22</small></div><div class="stufe"><i style="height:28px">2 P</i><small>22 bis 26</small></div><div class="stufe"><i style="height:38px">3 P</i><small>27 bis 31</small></div><div class="stufe top"><i style="height:48px">4 P</i><small>ab 32 Wdh.</small></div></div></div>
+      <div class="sbox"><h3>So zählt dein Partner</h3><p>Der Partner schaut von der Seite. Es zählt nur, wenn der Po die Bank berührt und du oben mit gestreckten Knien stehst.</p></div>
+      <div class="sbox warn"><h3>Achtung</h3><p>Nur antippen, nicht auf die Bank plumpsen. Fersen bleiben am Boden.</p></div>
+      <div class="treppe"><h3>Deine Punkte</h3><div class="stufen"><div class="stufe"><i style="height:18px">1 P</i><small>unter 20</small></div><div class="stufe"><i style="height:28px">2 P</i><small>20 bis 23</small></div><div class="stufe"><i style="height:38px">3 P</i><small>24 bis 27</small></div><div class="stufe top"><i style="height:48px">4 P</i><small>ab 28 Wdh.</small></div></div></div>
     </div>
-    <footer class="sfoot"><span><b>Material:</b> kein Material &nbsp;·&nbsp; <b>Gemessen:</b> Anzahl in 30 Sekunden</span><span>Fitness-Check Klasse 8</span></footer>
+    <footer class="sfoot"><span><b>Material:</b> 1 Langbank &nbsp;·&nbsp; <b>Gemessen:</b> Anzahl in 30 Sekunden</span><span>Fitness-Check Klasse 8</span></footer>
   </section><hr class="cut">
   <section class="scard" style="--c:#0f8a8a;--t:#e1f3f3">
     <header class="kopf"><div class="snum">6</div>
       <div class="ktitel"><span class="faeh">Rumpfkraft</span><h2>Schulter-Tippen im Stütz</h2></div><div class="kzeit"><b>30</b><span>Sek.</span></div></header>
+    <p class="eins"><b>1 Wdh. =</b><span>einmal rechts und einmal links auf die Schulter tippen.</span></p>
     <div class="kmitte">
       <div class="fotos"><figure><img src="bilder/tippen.jpg" alt="Schulter-Tippen im Stütz: Ausführung" loading="lazy"></figure></div>
-      <div class="how"><h3>So geht es</h3><ol class="schritte"><li><span>Hoher Stütz wie beim Liegestütz, Füße hüftbreit, Körper gerade.</span></li><li><span>Rechte Hand tippt auf die linke Schulter, zurück auf den Boden.</span></li><li><span>Dann linke Hand auf die rechte Schulter. Immer abwechselnd.</span></li></ol></div>
+      <div class="how"><h3>So geht es</h3><ol class="schritte"><li><span>Hoher Stütz wie beim Liegestütz, Füße hüftbreit, Körper gerade.</span></li><li><span>Rechte Hand tippt auf die linke Schulter, zurück auf den Boden.</span></li><li><span>Dann linke Hand auf die rechte Schulter. Rechts und links ist eine Wiederholung.</span></li></ol></div>
     </div>
     <div class="kunten">
-      <div class="sbox"><h3>So zählt dein Partner</h3><p>Jedes Tippen auf die Schulter zählt 1. Es zählt nicht, wenn die Knie den Boden berühren oder die Hüfte stark wackelt.</p></div>
+      <div class="sbox"><h3>So zählt dein Partner</h3><p>Der Partner zählt nur die Tipps der rechten Hand. Es zählt nicht, wenn dabei ein Knie den Boden berührt.</p></div>
       <div class="sbox warn"><h3>Achtung</h3><p>Hüfte ruhig halten, nicht hin und her schaukeln. Lieber etwas langsamer und sauber.</p></div>
-      <div class="treppe"><h3>Deine Punkte</h3><div class="stufen"><div class="stufe"><i style="height:18px">1 P</i><small>unter 26</small></div><div class="stufe"><i style="height:28px">2 P</i><small>26 bis 32</small></div><div class="stufe"><i style="height:38px">3 P</i><small>33 bis 39</small></div><div class="stufe top"><i style="height:48px">4 P</i><small>ab 40 Tipps</small></div></div></div>
+      <div class="treppe"><h3>Deine Punkte</h3><div class="stufen"><div class="stufe"><i style="height:18px">1 P</i><small>unter 13</small></div><div class="stufe"><i style="height:28px">2 P</i><small>13 bis 15</small></div><div class="stufe"><i style="height:38px">3 P</i><small>16 bis 19</small></div><div class="stufe top"><i style="height:48px">4 P</i><small>ab 20 Wdh.</small></div></div></div>
     </div>
     <footer class="sfoot"><span><b>Material:</b> kein Material &nbsp;·&nbsp; <b>Gemessen:</b> Anzahl in 30 Sekunden</span><span>Fitness-Check Klasse 8</span></footer>
   </section></div>
@@ -170,12 +194,13 @@
   <section class="scard" style="--c:#2f8f6b;--t:#e5f4ee">
     <header class="kopf"><div class="snum">7</div>
       <div class="ktitel"><span class="faeh">Ausdauer, ganzer Körper</span><h2>Burpees</h2></div><div class="kzeit"><b>30</b><span>Sek.</span></div></header>
+    <p class="eins"><b>1 Wdh. =</b><span>beide Füße hinten im Stütz, dann über dem Kopf klatschen.</span></p>
     <div class="kmitte">
       <div class="fotos zwei"><figure style="flex:1.82 1 0;aspect-ratio:1.82"><img src="bilder/burpee-unten.jpg" alt="Burpees: Unten" loading="lazy"><figcaption>Unten</figcaption></figure><figure style="flex:0.83 1 0;aspect-ratio:0.83"><img src="bilder/burpee-oben.jpg" alt="Burpees: Oben" loading="lazy"><figcaption>Oben</figcaption></figure></div>
-      <div class="how"><h3>So geht es</h3><ol class="schritte"><li><span>Aus dem Stand in die Hocke, Hände auf den Boden.</span></li><li><span>Beine nach hinten springen in den Stütz, Körper gerade. Beine wieder heranspringen.</span></li><li><span>Hochspringen, Arme über den Kopf. Das ist eine Wiederholung.</span></li></ol></div>
+      <div class="how"><h3>So geht es</h3><ol class="schritte"><li><span>Aus dem Stand in die Hocke, Hände auf den Boden.</span></li><li><span>Beine nach hinten springen in den Stütz, Körper gerade. Beine wieder heranspringen.</span></li><li><span>Hochspringen und über dem Kopf in die Hände klatschen. Das ist eine Wiederholung.</span></li></ol></div>
     </div>
     <div class="kunten">
-      <div class="sbox"><h3>So zählt dein Partner</h3><p>Es zählt nur, wenn du unten im geraden Stütz bist und oben ganz gestreckt mit den Armen über dem Kopf abspringst. Ein Liegestütz ist nicht nötig.</p></div>
+      <div class="sbox"><h3>So zählt dein Partner</h3><p>Der Partner zählt jedes Klatschen über dem Kopf. Es zählt nur, wenn vorher beide Füße hinten im Stütz gelandet sind. Ein Liegestütz ist nicht nötig.</p></div>
       <div class="sbox warn"><h3>Achtung</h3><p>Weich landen. Der Rücken hängt im Stütz nicht durch.</p></div>
       <div class="treppe"><h3>Deine Punkte</h3><div class="stufen"><div class="stufe"><i style="height:18px">1 P</i><small>unter 8</small></div><div class="stufe"><i style="height:28px">2 P</i><small>8 bis 10</small></div><div class="stufe"><i style="height:38px">3 P</i><small>11 bis 13</small></div><div class="stufe top"><i style="height:48px">4 P</i><small>ab 14 Wdh.</small></div></div></div>
     </div>
@@ -184,6 +209,7 @@
   <section class="scard" style="--c:#7a4fd6;--t:#efe9fc">
     <header class="kopf"><div class="snum">8</div>
       <div class="ktitel"><span class="faeh">Schnelligkeit</span><h2>Pendellauf 4 × 9 m</h2></div><div class="kzeit"><b><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="13.5" r="8" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M12 13.5V9.5M9.5 2.8h5M18.6 6.2l1.4-1.4" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></b><span>Lehrer</span></div></header>
+    <p class="eins"><b>Gewertet =</b><span>die Zeit für 4 × 9 m. Jede Linie mit der Hand berührt, sonst nochmal.</span></p>
     <div class="kmitte">
       <div class="fotos"><figure><img src="bilder/pendel.jpg" alt="Pendellauf 4 × 9 m: Ausführung" loading="lazy"></figure></div>
       <div class="how"><h3>So geht es</h3><ol class="schritte"><li><span>Start hinter der Seitenlinie des Volleyballfelds. Auf "Los" zur anderen Seitenlinie sprinten.</span></li><li><span>Die Linie mit der Hand antippen, umdrehen, zurücksprinten.</span></li><li><span>Viermal laufen (hin, zurück, hin, zurück). Nach dem vierten Lauf ins Ziel durchsprinten.</span></li></ol></div>
