@@ -1,6 +1,6 @@
 # Fitness-Check Klasse 8
 
-**Status:** lokal fertig gebaut (16.12.2026), noch nicht gehostet
+**Status:** live auf https://fhe86.github.io/fitness8/ (Repo Fhe86/fitness8), gebaut 16.12.2026
 
 Abgeleitet vom Fitness-Check Klasse 6 (`../fitness-check-6`): eine Doppelstunde mit Note für "Fitness und Kraft". 16 Schüler (Jungs), 8 Duos, 8 Stationen à 4 Punkte = 32 Punkte, Notenschlüssel MSUSH. Alle Stationen sind in jeder Runde besetzt, Station 8 (Pendellauf) ist beim Lehrer.
 
