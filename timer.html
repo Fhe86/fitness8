@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fitness-Check 8: Timer</title>
+<meta name="theme-color" content="#1c2430">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  :root{--ink:#1c2430;--a:#e0453a;--b:#2f6bd8;--swap:#d9822b;--move:#2f8f6b;--probe:#7a4fd6;--done:#4b5563;--bg:var(--ink);}
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:#fff;
+    background:var(--bg);transition:background .3s;-webkit-font-smoothing:antialiased}
+  body[data-phase="a"]{--bg:var(--a)}
+  body[data-phase="b"]{--bg:var(--b)}
+  body[data-phase="swap"]{--bg:var(--swap)}
+  body[data-phase="move"]{--bg:var(--move)}
+  body[data-phase="probe"]{--bg:var(--probe)}
+  body[data-phase="done"]{--bg:var(--done)}
+  .app{min-height:100%;display:flex;flex-direction:column;padding:16px 22px 20px;gap:12px}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:clamp(16px,2.4vw,24px);font-weight:700}
+  .top a{color:#fff;opacity:.8;text-decoration:none;font-size:15px;font-weight:600}
+  .modes{display:flex;gap:6px}
+  .modes button{padding:8px 14px;font-size:15px}
+  .modes button[aria-pressed="true"]{background:#fff;color:var(--ink)}
+  .main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px}
+  .phase{font-size:clamp(26px,5vw,58px);font-weight:800;letter-spacing:1px}
+  .clock{font-size:clamp(130px,34vw,400px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+  .sub{font-size:clamp(18px,3vw,34px);font-weight:600;max-width:24ch}
+  .next{font-size:clamp(15px,2.2vw,24px);opacity:.8;margin-top:6px}
+  .bar{height:10px;background:rgba(255,255,255,.25);border-radius:5px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:#fff}
+  .controls{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  button{font:inherit;font-size:clamp(16px,2vw,21px);font-weight:700;color:#fff;background:rgba(255,255,255,.16);
+    border:2px solid rgba(255,255,255,.7);padding:12px 24px;min-height:48px;border-radius:12px;cursor:pointer}
+  button:hover{background:rgba(255,255,255,.28)}
+  button.primary{background:#fff;color:var(--ink);border-color:#fff;min-width:170px}
+  .settings{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center;font-size:14px;opacity:.9}
+  .settings label{display:flex;align-items:center;gap:6px}
+  .settings input{width:60px;font:inherit;font-size:16px;padding:6px;border-radius:8px;border:1px solid rgba(255,255,255,.7);
+    background:rgba(255,255,255,.14);color:#fff;text-align:center}
+  .settings[hidden]{display:none}
+</style>
+</head>
+<body data-phase="idle">
+<div class="app">
+  <div class="top">
+    <a href="index.html">← Stunde</a>
+    <div id="round">Runde 1 von 8</div>
+    <div class="modes" role="group" aria-label="Modus">
+      <button type="button" data-mode="probe" aria-pressed="false">Probe</button>
+      <button type="button" data-mode="test" aria-pressed="true">Test</button>
+    </div>
+  </div>
+
+  <div class="main" aria-live="polite">
+    <div class="phase" id="phase">Bereit</div>
+    <div class="clock" id="clock">30</div>
+    <div class="sub" id="sub">Jedes Duo steht an seiner Startstation. A testet zuerst.</div>
+    <div class="next" id="next"></div>
+  </div>
+
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+
+  <div class="controls">
+    <button type="button" class="primary" id="start">Start</button>
+    <button type="button" id="skip">Überspringen</button>
+    <button type="button" id="reset">Neu</button>
+    <button type="button" id="sound" aria-pressed="true">Ton an</button>
+  </div>
+
+  <div class="settings" id="set-test">
+    <label>A testet <input id="t-a" type="number" min="5" max="120" value="30"> s</label>
+    <label>Tausch <input id="t-swap" type="number" min="5" max="60" value="15"> s</label>
+    <label>B testet <input id="t-b" type="number" min="5" max="120" value="30"> s</label>
+    <label>Eintragen + weiter <input id="t-move" type="number" min="10" max="120" value="45"> s</label>
+    <label>Runden <input id="t-rounds" type="number" min="1" max="12" value="8"></label>
+  </div>
+  <div class="settings" id="set-probe" hidden>
+    <label>Ausprobieren <input id="p-work" type="number" min="5" max="60" value="10"> s</label>
+    <label>Weiter <input id="p-move" type="number" min="5" max="60" value="20"> s</label>
+    <label>Runden <input id="p-rounds" type="number" min="1" max="12" value="8"></label>
+  </div>
+</div>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var mode = "test", plan = [], idx = 0, left = 0, running = false, endAt = 0, tick = null, lastBeep = -1;
+  var soundOn = true, ctx = null, wake = null;
+
+  var TEXT = {
+    a: ["A testet", "B zählt laut mit."],
+    swap: ["Tauschen", "B macht sich bereit, A zählt."],
+    b: ["B testet", "A zählt laut mit."],
+    move: ["Eintragen und weiter", "Werte aufschreiben, dann eine Station weiter: 1 → 2 … 8 → 1."],
+    probe: ["Ausprobieren", "Nur Technik üben, nicht zählen."],
+    pmove: ["Weiter", "Eine Station weiter."]
+  };
+
+  function num(id, min, max) {
+    var v = parseInt($(id).value, 10);
+    if (!isFinite(v)) v = min;
+    v = Math.max(min, Math.min(max, v));
+    $(id).value = v;
+    return v;
+  }
+  function buildPlan() {
+    plan = [];
+    var r, rounds;
+    if (mode === "test") {
+      var a = num("t-a", 5, 120), sw = num("t-swap", 5, 60), b = num("t-b", 5, 120), mv = num("t-move", 10, 120);
+      rounds = num("t-rounds", 1, 12);
+      for (r = 1; r <= rounds; r++) {
+        plan.push({ k: "a", s: a, r: r }, { k: "swap", s: sw, r: r }, { k: "b", s: b, r: r });
+        if (r < rounds) plan.push({ k: "move", s: mv, r: r });
+      }
+    } else {
+      var w = num("p-work", 5, 60), m = num("p-move", 5, 60);
+      rounds = num("p-rounds", 1, 12);
+      for (r = 1; r <= rounds; r++) {
+        plan.push({ k: "probe", s: w, r: r });
+        if (r < rounds) plan.push({ k: "pmove", s: m, r: r });
+      }
+    }
+    plan.rounds = rounds;
+  }
+  function phaseKey(p) { return p.k === "pmove" ? "move" : p.k; }
+
+  function render() {
+    var p = plan[idx];
+    if (!p) {
+      document.body.setAttribute("data-phase", "done");
+      $("phase").textContent = mode === "test" ? "Geschafft!" : "Probe fertig";
+      $("clock").textContent = "✓";
+      $("sub").textContent = mode === "test" ? "Laufzettel zum Lehrer bringen, dann trinken." : "Zurück zur Startstation. Gleich geht es los.";
+      $("next").textContent = "";
+      $("bar").style.width = "100%";
+      $("round").textContent = "Runde " + plan.rounds + " von " + plan.rounds;
+      return;
+    }
+    document.body.setAttribute("data-phase", running || idx > 0 || left < p.s ? phaseKey(p) : "idle");
+    $("phase").textContent = TEXT[p.k][0];
+    $("sub").textContent = TEXT[p.k][1];
+    $("clock").textContent = String(Math.ceil(left));
+    $("round").textContent = "Runde " + p.r + " von " + plan.rounds;
+    var n = plan[idx + 1];
+    $("next").textContent = n ? "Danach: " + TEXT[n.k][0] : "Danach: fertig";
+    $("bar").style.width = (100 * (1 - left / p.s)) + "%";
+  }
+
+  /* Ton: WebAudio, wird beim ersten Tippen auf Start freigeschaltet (iPad-Pflicht) */
+  function beep(freq, dur) {
+    if (!soundOn) return;
+    try {
+      if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === "suspended") ctx.resume();
+      var o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime;
+      o.type = "square"; o.frequency.value = freq;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.35, t + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(t); o.stop(t + dur + 0.02);
+    } catch (e) { /* ohne Ton weiter */ }
+  }
+
+  function step() {
+    var now = Date.now();
+    left = Math.max(0, (endAt - now) / 1000);
+    var whole = Math.ceil(left);
+    if (whole <= 3 && whole >= 1 && whole !== lastBeep) { lastBeep = whole; beep(660, 0.12); }
+    if (left <= 0) {
+      idx++;
+      lastBeep = -1;
+      if (idx >= plan.length) { stop(); beep(880, 0.9); render(); return; }
+      left = plan[idx].s;
+      endAt = now + left * 1000;
+      beep(plan[idx].k === "a" || plan[idx].k === "b" || plan[idx].k === "probe" ? 990 : 520, 0.5);
+    }
+    render();
+  }
+  function start() {
+    if (idx >= plan.length) reset();
+    running = true;
+    endAt = Date.now() + left * 1000;
+    if (idx === 0 && left === plan[0].s) beep(990, 0.5);
+    tick = setInterval(step, 100);
+    $("start").textContent = "Pause";
+    if ("wakeLock" in navigator) navigator.wakeLock.request("screen").then(function (w) { wake = w; }).catch(function () {});
+    render();
+  }
+  function stop() {
+    running = false;
+    clearInterval(tick); tick = null;
+    $("start").textContent = idx >= plan.length ? "Nochmal" : "Fortsetzen";
+    if (wake) { wake.release().catch(function () {}); wake = null; }
+  }
+  function reset() {
+    stop();
+    buildPlan();
+    idx = 0; left = plan[0].s; lastBeep = -1;
+    $("start").textContent = "Start";
+    document.body.setAttribute("data-phase", "idle");
+    render();
+    $("phase").textContent = mode === "test" ? "Bereit für den Test" : "Bereit für die Probe";
+    $("sub").textContent = "Jedes Duo steht an seiner Startstation. A beginnt.";
+  }
+
+  $("start").addEventListener("click", function () { running ? stop() : start(); });
+  $("skip").addEventListener("click", function () {
+    if (idx >= plan.length) return;
+    endAt = Date.now(); left = 0;
+    if (!running) { step(); stop(); } else step();
+  });
+  $("reset").addEventListener("click", reset);
+  $("sound").addEventListener("click", function () {
+    soundOn = !soundOn;
+    this.setAttribute("aria-pressed", String(soundOn));
+    this.textContent = soundOn ? "Ton an" : "Ton aus";
+  });
+  document.querySelectorAll("[data-mode]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      mode = b.getAttribute("data-mode");
+      document.querySelectorAll("[data-mode]").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      $("set-test").hidden = mode !== "test";
+      $("set-probe").hidden = mode !== "probe";
+      reset();
+    });
+  });
+  document.querySelectorAll(".settings input").forEach(function (i) {
+    i.addEventListener("change", function () { if (!running) reset(); });
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.code === "Space" && e.target.tagName !== "INPUT") { e.preventDefault(); running ? stop() : start(); }
+  });
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible" && running && "wakeLock" in navigator)
+      navigator.wakeLock.request("screen").then(function (w) { wake = w; }).catch(function () {});
+  });
+  reset();
+})();
+</script>
+</body>
+</html>

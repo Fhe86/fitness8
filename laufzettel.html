@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fitness-Check Klasse 8: Laufzettel</title>
+<meta name="description" content="Laufzettel pro Duo zum Drucken.">
+<meta name="theme-color" content="#fff8ee">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fitness 8">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="fitness.css">
+<style>
+.sheet{width:min(210mm,100%);margin:18px auto;background:#fff;border:1px solid var(--line);padding:8mm 10mm;display:grid;gap:8mm}
+.lz{display:flex;flex-direction:column;gap:3mm}
+.cut{border:0;border-top:1px dashed #b9c2cf;margin:0}
+.lz-head{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;border-bottom:2.5px solid var(--accent);padding-bottom:6px}
+.kicker{font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--accent)}
+.lz-head h2{font-size:22px;margin:0}
+.duo{font-size:12px;color:var(--ink-soft)}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:6mm;font-size:13px}
+.names div{border-bottom:1.5px solid var(--ink);padding-top:12px}
+.names b{font-size:15px;color:var(--accent)}
+table.lzt{width:100%;border-collapse:collapse}
+table.lzt th{font-size:10.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--ink-soft);padding:3px 6px;border-bottom:1.5px solid var(--ink);text-align:center}
+table.lzt th.l{text-align:left}
+table.lzt td{border-bottom:1px solid var(--line);padding:3px 6px;height:12.5mm}
+table.lzt td.n{width:11mm;text-align:center}
+table.lzt td.st b{display:block;font-size:14px}
+table.lzt td.st span{font-size:11px;color:var(--ink-soft)}
+table.lzt td.box{width:34mm;border-left:1px dashed var(--line);text-align:right;font-size:11px;color:var(--ink-soft);vertical-align:bottom}
+table.lzt td.lehrer{background:#f4f1ee;text-align:center;vertical-align:middle}
+.lzfoot{font-size:11.5px;color:var(--ink-soft)}
+@media print{
+  @page{size:A4 portrait;margin:10mm}
+  .page-head,.nav,footer.foot{display:none!important}
+  body,main,main .wrap{margin:0!important;padding:0!important;width:100%!important;min-height:0!important}
+  .sheet{width:auto;height:auto;margin:0;padding:0;border:none;display:flex;flex-direction:column;gap:6mm;break-inside:avoid;page-break-inside:avoid}
+  .sheet + .sheet{page-break-before:always;break-before:page}
+  .lz{height:auto;break-inside:avoid}
+  table.lzt td{height:8mm;padding:1px 6px}
+  table.lzt td.st b{font-size:13px;line-height:1.15}
+  table.lzt td.st span{line-height:1.1}
+  .lz-head h2{font-size:19px}
+  .lzfoot{font-size:10.5px}
+  .names div{padding-top:8px}
+  .sheet{gap:4mm!important}
+  .lz{gap:2.2mm}
+}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+<a class="brand" href="index.html"><img src="icon.svg" alt="" width="30" height="30">Fitness-Check <b>8</b></a>
+<nav aria-label="Hauptnavigation"><ul><li><a class="link" href="index.html">Stunde</a></li><li><a class="link" href="halle.html">Halle</a></li><li><a class="link" href="stationskarten.html">Stationen</a></li><li><a class="link" href="timer.html">Timer</a></li><li><a class="link" href="bewertung.html">Bewertung</a></li></ul></nav>
+</div></header>
+<main class="fit"><div class="wrap">
+<div class="page-head"><div class="crumb"><a href="index.html">Fitness-Check Klasse 8</a> &nbsp;/&nbsp; Laufzettel</div><h1>Laufzettel für die Duos</h1><p class="goal">5 Seiten mit je 2 Laufzetteln: genug für 8 Duos und zwei Ersatz. Halbieren und mit Stift ausgeben.</p><div class="facts"><span class="tag">1 pro Duo</span><span class="tag">A4, 2 pro Seite</span></div><div class="page-actions no-print"><button class="btn btn-primary" onclick="window.print()">Laufzettel drucken</button></div></div><div class="sheet">
+  <section class="lz">
+    <div class="lz-head"><div><div class="kicker">Sport · Klasse 8 · Fitness-Check</div><h2>Laufzettel</h2></div>
+      <div class="duo">Duo-Nr. ____ &nbsp; Start an Station ____</div></div>
+    <div class="names"><div><b>A</b> &nbsp;Name:</div><div><b>B</b> &nbsp;Name:</div></div>
+    <table class="lzt"><thead><tr><th></th><th class="l">Station</th><th>Wert A</th><th>Wert B</th></tr></thead>
+      <tbody><tr><td class="n"><span class="stnum" style="background:#e0453a">1</span></td><td class="st"><b>Liegestütz</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Wdh.</td><td class="box">Wdh.</td></tr><tr><td class="n"><span class="stnum" style="background:#d9822b">2</span></td><td class="st"><b>Sit-ups</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Wdh.</td><td class="box">Wdh.</td></tr><tr><td class="n"><span class="stnum" style="background:#b8860b">3</span></td><td class="st"><b>Rückenheben</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Wdh.</td><td class="box">Wdh.</td></tr><tr><td class="n"><span class="stnum" style="background:#c43d74">4</span></td><td class="st"><b>Seitsprung über die Linie</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Sprünge</td><td class="box">Sprünge</td></tr><tr><td class="n"><span class="stnum" style="background:#2f6bd8">5</span></td><td class="st"><b>Kniebeugen</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Wdh.</td><td class="box">Wdh.</td></tr><tr><td class="n"><span class="stnum" style="background:#0f8a8a">6</span></td><td class="st"><b>Schulter-Tippen im Stütz</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Tipps</td><td class="box">Tipps</td></tr><tr><td class="n"><span class="stnum" style="background:#2f8f6b">7</span></td><td class="st"><b>Burpees</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Wdh.</td><td class="box">Wdh.</td></tr><tr><td class="n"><span class="stnum" style="background:#7a4fd6">8</span></td><td class="st"><b>Pendellauf 4 × 9 m</b><span>Zeit, der Lehrer stoppt</span></td><td class="box lehrer" colspan="2">Zeit trägt der Lehrer ein</td></tr></tbody></table>
+    <div class="lzfoot">Wer übt, zählt nicht. Der Partner zählt laut und schreibt den Wert sofort auf. Bei Streit: Hand heben, der Lehrer entscheidet.</div>
+  </section><hr class="cut">
+  <section class="lz">
+    <div class="lz-head"><div><div class="kicker">Sport · Klasse 8 · Fitness-Check</div><h2>Laufzettel</h2></div>
+      <div class="duo">Duo-Nr. ____ &nbsp; Start an Station ____</div></div>
+    <div class="names"><div><b>A</b> &nbsp;Name:</div><div><b>B</b> &nbsp;Name:</div></div>
+    <table class="lzt"><thead><tr><th></th><th class="l">Station</th><th>Wert A</th><th>Wert B</th></tr></thead>
+      <tbody><tr><td class="n"><span class="stnum" style="background:#e0453a">1</span></td><td class="st"><b>Liegestütz</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Wdh.</td><td class="box">Wdh.</td></tr><tr><td class="n"><span class="stnum" style="background:#d9822b">2</span></td><td class="st"><b>Sit-ups</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Wdh.</td><td class="box">Wdh.</td></tr><tr><td class="n"><span class="stnum" style="background:#b8860b">3</span></td><td class="st"><b>Rückenheben</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Wdh.</td><td class="box">Wdh.</td></tr><tr><td class="n"><span class="stnum" style="background:#c43d74">4</span></td><td class="st"><b>Seitsprung über die Linie</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Sprünge</td><td class="box">Sprünge</td></tr><tr><td class="n"><span class="stnum" style="background:#2f6bd8">5</span></td><td class="st"><b>Kniebeugen</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Wdh.</td><td class="box">Wdh.</td></tr><tr><td class="n"><span class="stnum" style="background:#0f8a8a">6</span></td><td class="st"><b>Schulter-Tippen im Stütz</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Tipps</td><td class="box">Tipps</td></tr><tr><td class="n"><span class="stnum" style="background:#2f8f6b">7</span></td><td class="st"><b>Burpees</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Wdh.</td><td class="box">Wdh.</td></tr><tr><td class="n"><span class="stnum" style="background:#7a4fd6">8</span></td><td class="st"><b>Pendellauf 4 × 9 m</b><span>Zeit, der Lehrer stoppt</span></td><td class="box lehrer" colspan="2">Zeit trägt der Lehrer ein</td></tr></tbody></table>
+    <div class="lzfoot">Wer übt, zählt nicht. Der Partner zählt laut und schreibt den Wert sofort auf. Bei Streit: Hand heben, der Lehrer entscheidet.</div>
+  </section></div>
+<div class="sheet">
+  <section class="lz">
+    <div class="lz-head"><div><div class="kicker">Sport · Klasse 8 · Fitness-Check</div><h2>Laufzettel</h2></div>
+      <div class="duo">Duo-Nr. ____ &nbsp; Start an Station ____</div></div>
+    <div class="names"><div><b>A</b> &nbsp;Name:</div><div><b>B</b> &nbsp;Name:</div></div>
+    <table class="lzt"><thead><tr><th></th><th class="l">Station</th><th>Wert A</th><th>Wert B</th></tr></thead>
+      <tbody><tr><td class="n"><span class="stnum" style="background:#e0453a">1</span></td><td class="st"><b>Liegestütz</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Wdh.</td><td class="box">Wdh.</td></tr><tr><td class="n"><span class="stnum" style="background:#d9822b">2</span></td><td class="st"><b>Sit-ups</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Wdh.</td><td class="box">Wdh.</td></tr><tr><td class="n"><span class="stnum" style="background:#b8860b">3</span></td><td class="st"><b>Rückenheben</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Wdh.</td><td class="box">Wdh.</td></tr><tr><td class="n"><span class="stnum" style="background:#c43d74">4</span></td><td class="st"><b>Seitsprung über die Linie</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Sprünge</td><td class="box">Sprünge</td></tr><tr><td class="n"><span class="stnum" style="background:#2f6bd8">5</span></td><td class="st"><b>Kniebeugen</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Wdh.</td><td class="box">Wdh.</td></tr><tr><td class="n"><span class="stnum" style="background:#0f8a8a">6</span></td><td class="st"><b>Schulter-Tippen im Stütz</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Tipps</td><td class="box">Tipps</td></tr><tr><td class="n"><span class="stnum" style="background:#2f8f6b">7</span></td><td class="st"><b>Burpees</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Wdh.</td><td class="box">Wdh.</td></tr><tr><td class="n"><span class="stnum" style="background:#7a4fd6">8</span></td><td class="st"><b>Pendellauf 4 × 9 m</b><span>Zeit, der Lehrer stoppt</span></td><td class="box lehrer" colspan="2">Zeit trägt der Lehrer ein</td></tr></tbody></table>
+    <div class="lzfoot">Wer übt, zählt nicht. Der Partner zählt laut und schreibt den Wert sofort auf. Bei Streit: Hand heben, der Lehrer entscheidet.</div>
+  </section><hr class="cut">
+  <section class="lz">
+    <div class="lz-head"><div><div class="kicker">Sport · Klasse 8 · Fitness-Check</div><h2>Laufzettel</h2></div>
+      <div class="duo">Duo-Nr. ____ &nbsp; Start an Station ____</div></div>
+    <div class="names"><div><b>A</b> &nbsp;Name:</div><div><b>B</b> &nbsp;Name:</div></div>
+    <table class="lzt"><thead><tr><th></th><th class="l">Station</th><th>Wert A</th><th>Wert B</th></tr></thead>
+      <tbody><tr><td class="n"><span class="stnum" style="background:#e0453a">1</span></td><td class="st"><b>Liegestütz</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Wdh.</td><td class="box">Wdh.</td></tr><tr><td class="n"><span class="stnum" style="background:#d9822b">2</span></td><td class="st"><b>Sit-ups</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Wdh.</td><td class="box">Wdh.</td></tr><tr><td class="n"><span class="stnum" style="background:#b8860b">3</span></td><td class="st"><b>Rückenheben</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Wdh.</td><td class="box">Wdh.</td></tr><tr><td class="n"><span class="stnum" style="background:#c43d74">4</span></td><td class="st"><b>Seitsprung über die Linie</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Sprünge</td><td class="box">Sprünge</td></tr><tr><td class="n"><span class="stnum" style="background:#2f6bd8">5</span></td><td class="st"><b>Kniebeugen</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Wdh.</td><td class="box">Wdh.</td></tr><tr><td class="n"><span class="stnum" style="background:#0f8a8a">6</span></td><td class="st"><b>Schulter-Tippen im Stütz</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Tipps</td><td class="box">Tipps</td></tr><tr><td class="n"><span class="stnum" style="background:#2f8f6b">7</span></td><td class="st"><b>Burpees</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Wdh.</td><td class="box">Wdh.</td></tr><tr><td class="n"><span class="stnum" style="background:#7a4fd6">8</span></td><td class="st"><b>Pendellauf 4 × 9 m</b><span>Zeit, der Lehrer stoppt</span></td><td class="box lehrer" colspan="2">Zeit trägt der Lehrer ein</td></tr></tbody></table>
+    <div class="lzfoot">Wer übt, zählt nicht. Der Partner zählt laut und schreibt den Wert sofort auf. Bei Streit: Hand heben, der Lehrer entscheidet.</div>
+  </section></div>
+<div class="sheet">
+  <section class="lz">
+    <div class="lz-head"><div><div class="kicker">Sport · Klasse 8 · Fitness-Check</div><h2>Laufzettel</h2></div>
+      <div class="duo">Duo-Nr. ____ &nbsp; Start an Station ____</div></div>
+    <div class="names"><div><b>A</b> &nbsp;Name:</div><div><b>B</b> &nbsp;Name:</div></div>
+    <table class="lzt"><thead><tr><th></th><th class="l">Station</th><th>Wert A</th><th>Wert B</th></tr></thead>
+      <tbody><tr><td class="n"><span class="stnum" style="background:#e0453a">1</span></td><td class="st"><b>Liegestütz</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Wdh.</td><td class="box">Wdh.</td></tr><tr><td class="n"><span class="stnum" style="background:#d9822b">2</span></td><td class="st"><b>Sit-ups</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Wdh.</td><td class="box">Wdh.</td></tr><tr><td class="n"><span class="stnum" style="background:#b8860b">3</span></td><td class="st"><b>Rückenheben</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Wdh.</td><td class="box">Wdh.</td></tr><tr><td class="n"><span class="stnum" style="background:#c43d74">4</span></td><td class="st"><b>Seitsprung über die Linie</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Sprünge</td><td class="box">Sprünge</td></tr><tr><td class="n"><span class="stnum" style="background:#2f6bd8">5</span></td><td class="st"><b>Kniebeugen</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Wdh.</td><td class="box">Wdh.</td></tr><tr><td class="n"><span class="stnum" style="background:#0f8a8a">6</span></td><td class="st"><b>Schulter-Tippen im Stütz</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Tipps</td><td class="box">Tipps</td></tr><tr><td class="n"><span class="stnum" style="background:#2f8f6b">7</span></td><td class="st"><b>Burpees</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Wdh.</td><td class="box">Wdh.</td></tr><tr><td class="n"><span class="stnum" style="background:#7a4fd6">8</span></td><td class="st"><b>Pendellauf 4 × 9 m</b><span>Zeit, der Lehrer stoppt</span></td><td class="box lehrer" colspan="2">Zeit trägt der Lehrer ein</td></tr></tbody></table>
+    <div class="lzfoot">Wer übt, zählt nicht. Der Partner zählt laut und schreibt den Wert sofort auf. Bei Streit: Hand heben, der Lehrer entscheidet.</div>
+  </section><hr class="cut">
+  <section class="lz">
+    <div class="lz-head"><div><div class="kicker">Sport · Klasse 8 · Fitness-Check</div><h2>Laufzettel</h2></div>
+      <div class="duo">Duo-Nr. ____ &nbsp; Start an Station ____</div></div>
+    <div class="names"><div><b>A</b> &nbsp;Name:</div><div><b>B</b> &nbsp;Name:</div></div>
+    <table class="lzt"><thead><tr><th></th><th class="l">Station</th><th>Wert A</th><th>Wert B</th></tr></thead>
+      <tbody><tr><td class="n"><span class="stnum" style="background:#e0453a">1</span></td><td class="st"><b>Liegestütz</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Wdh.</td><td class="box">Wdh.</td></tr><tr><td class="n"><span class="stnum" style="background:#d9822b">2</span></td><td class="st"><b>Sit-ups</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Wdh.</td><td class="box">Wdh.</td></tr><tr><td class="n"><span class="stnum" style="background:#b8860b">3</span></td><td class="st"><b>Rückenheben</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Wdh.</td><td class="box">Wdh.</td></tr><tr><td class="n"><span class="stnum" style="background:#c43d74">4</span></td><td class="st"><b>Seitsprung über die Linie</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Sprünge</td><td class="box">Sprünge</td></tr><tr><td class="n"><span class="stnum" style="background:#2f6bd8">5</span></td><td class="st"><b>Kniebeugen</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Wdh.</td><td class="box">Wdh.</td></tr><tr><td class="n"><span class="stnum" style="background:#0f8a8a">6</span></td><td class="st"><b>Schulter-Tippen im Stütz</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Tipps</td><td class="box">Tipps</td></tr><tr><td class="n"><span class="stnum" style="background:#2f8f6b">7</span></td><td class="st"><b>Burpees</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Wdh.</td><td class="box">Wdh.</td></tr><tr><td class="n"><span class="stnum" style="background:#7a4fd6">8</span></td><td class="st"><b>Pendellauf 4 × 9 m</b><span>Zeit, der Lehrer stoppt</span></td><td class="box lehrer" colspan="2">Zeit trägt der Lehrer ein</td></tr></tbody></table>
+    <div class="lzfoot">Wer übt, zählt nicht. Der Partner zählt laut und schreibt den Wert sofort auf. Bei Streit: Hand heben, der Lehrer entscheidet.</div>
+  </section></div>
+<div class="sheet">
+  <section class="lz">
+    <div class="lz-head"><div><div class="kicker">Sport · Klasse 8 · Fitness-Check</div><h2>Laufzettel</h2></div>
+      <div class="duo">Duo-Nr. ____ &nbsp; Start an Station ____</div></div>
+    <div class="names"><div><b>A</b> &nbsp;Name:</div><div><b>B</b> &nbsp;Name:</div></div>
+    <table class="lzt"><thead><tr><th></th><th class="l">Station</th><th>Wert A</th><th>Wert B</th></tr></thead>
+      <tbody><tr><td class="n"><span class="stnum" style="background:#e0453a">1</span></td><td class="st"><b>Liegestütz</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Wdh.</td><td class="box">Wdh.</td></tr><tr><td class="n"><span class="stnum" style="background:#d9822b">2</span></td><td class="st"><b>Sit-ups</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Wdh.</td><td class="box">Wdh.</td></tr><tr><td class="n"><span class="stnum" style="background:#b8860b">3</span></td><td class="st"><b>Rückenheben</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Wdh.</td><td class="box">Wdh.</td></tr><tr><td class="n"><span class="stnum" style="background:#c43d74">4</span></td><td class="st"><b>Seitsprung über die Linie</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Sprünge</td><td class="box">Sprünge</td></tr><tr><td class="n"><span class="stnum" style="background:#2f6bd8">5</span></td><td class="st"><b>Kniebeugen</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Wdh.</td><td class="box">Wdh.</td></tr><tr><td class="n"><span class="stnum" style="background:#0f8a8a">6</span></td><td class="st"><b>Schulter-Tippen im Stütz</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Tipps</td><td class="box">Tipps</td></tr><tr><td class="n"><span class="stnum" style="background:#2f8f6b">7</span></td><td class="st"><b>Burpees</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Wdh.</td><td class="box">Wdh.</td></tr><tr><td class="n"><span class="stnum" style="background:#7a4fd6">8</span></td><td class="st"><b>Pendellauf 4 × 9 m</b><span>Zeit, der Lehrer stoppt</span></td><td class="box lehrer" colspan="2">Zeit trägt der Lehrer ein</td></tr></tbody></table>
+    <div class="lzfoot">Wer übt, zählt nicht. Der Partner zählt laut und schreibt den Wert sofort auf. Bei Streit: Hand heben, der Lehrer entscheidet.</div>
+  </section><hr class="cut">
+  <section class="lz">
+    <div class="lz-head"><div><div class="kicker">Sport · Klasse 8 · Fitness-Check</div><h2>Laufzettel</h2></div>
+      <div class="duo">Duo-Nr. ____ &nbsp; Start an Station ____</div></div>
+    <div class="names"><div><b>A</b> &nbsp;Name:</div><div><b>B</b> &nbsp;Name:</div></div>
+    <table class="lzt"><thead><tr><th></th><th class="l">Station</th><th>Wert A</th><th>Wert B</th></tr></thead>
+      <tbody><tr><td class="n"><span class="stnum" style="background:#e0453a">1</span></td><td class="st"><b>Liegestütz</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Wdh.</td><td class="box">Wdh.</td></tr><tr><td class="n"><span class="stnum" style="background:#d9822b">2</span></td><td class="st"><b>Sit-ups</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Wdh.</td><td class="box">Wdh.</td></tr><tr><td class="n"><span class="stnum" style="background:#b8860b">3</span></td><td class="st"><b>Rückenheben</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Wdh.</td><td class="box">Wdh.</td></tr><tr><td class="n"><span class="stnum" style="background:#c43d74">4</span></td><td class="st"><b>Seitsprung über die Linie</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Sprünge</td><td class="box">Sprünge</td></tr><tr><td class="n"><span class="stnum" style="background:#2f6bd8">5</span></td><td class="st"><b>Kniebeugen</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Wdh.</td><td class="box">Wdh.</td></tr><tr><td class="n"><span class="stnum" style="background:#0f8a8a">6</span></td><td class="st"><b>Schulter-Tippen im Stütz</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Tipps</td><td class="box">Tipps</td></tr><tr><td class="n"><span class="stnum" style="background:#2f8f6b">7</span></td><td class="st"><b>Burpees</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Wdh.</td><td class="box">Wdh.</td></tr><tr><td class="n"><span class="stnum" style="background:#7a4fd6">8</span></td><td class="st"><b>Pendellauf 4 × 9 m</b><span>Zeit, der Lehrer stoppt</span></td><td class="box lehrer" colspan="2">Zeit trägt der Lehrer ein</td></tr></tbody></table>
+    <div class="lzfoot">Wer übt, zählt nicht. Der Partner zählt laut und schreibt den Wert sofort auf. Bei Streit: Hand heben, der Lehrer entscheidet.</div>
+  </section></div>
+<div class="sheet">
+  <section class="lz">
+    <div class="lz-head"><div><div class="kicker">Sport · Klasse 8 · Fitness-Check</div><h2>Laufzettel</h2></div>
+      <div class="duo">Duo-Nr. ____ &nbsp; Start an Station ____</div></div>
+    <div class="names"><div><b>A</b> &nbsp;Name:</div><div><b>B</b> &nbsp;Name:</div></div>
+    <table class="lzt"><thead><tr><th></th><th class="l">Station</th><th>Wert A</th><th>Wert B</th></tr></thead>
+      <tbody><tr><td class="n"><span class="stnum" style="background:#e0453a">1</span></td><td class="st"><b>Liegestütz</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Wdh.</td><td class="box">Wdh.</td></tr><tr><td class="n"><span class="stnum" style="background:#d9822b">2</span></td><td class="st"><b>Sit-ups</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Wdh.</td><td class="box">Wdh.</td></tr><tr><td class="n"><span class="stnum" style="background:#b8860b">3</span></td><td class="st"><b>Rückenheben</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Wdh.</td><td class="box">Wdh.</td></tr><tr><td class="n"><span class="stnum" style="background:#c43d74">4</span></td><td class="st"><b>Seitsprung über die Linie</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Sprünge</td><td class="box">Sprünge</td></tr><tr><td class="n"><span class="stnum" style="background:#2f6bd8">5</span></td><td class="st"><b>Kniebeugen</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Wdh.</td><td class="box">Wdh.</td></tr><tr><td class="n"><span class="stnum" style="background:#0f8a8a">6</span></td><td class="st"><b>Schulter-Tippen im Stütz</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Tipps</td><td class="box">Tipps</td></tr><tr><td class="n"><span class="stnum" style="background:#2f8f6b">7</span></td><td class="st"><b>Burpees</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Wdh.</td><td class="box">Wdh.</td></tr><tr><td class="n"><span class="stnum" style="background:#7a4fd6">8</span></td><td class="st"><b>Pendellauf 4 × 9 m</b><span>Zeit, der Lehrer stoppt</span></td><td class="box lehrer" colspan="2">Zeit trägt der Lehrer ein</td></tr></tbody></table>
+    <div class="lzfoot">Wer übt, zählt nicht. Der Partner zählt laut und schreibt den Wert sofort auf. Bei Streit: Hand heben, der Lehrer entscheidet.</div>
+  </section><hr class="cut">
+  <section class="lz">
+    <div class="lz-head"><div><div class="kicker">Sport · Klasse 8 · Fitness-Check</div><h2>Laufzettel</h2></div>
+      <div class="duo">Duo-Nr. ____ &nbsp; Start an Station ____</div></div>
+    <div class="names"><div><b>A</b> &nbsp;Name:</div><div><b>B</b> &nbsp;Name:</div></div>
+    <table class="lzt"><thead><tr><th></th><th class="l">Station</th><th>Wert A</th><th>Wert B</th></tr></thead>
+      <tbody><tr><td class="n"><span class="stnum" style="background:#e0453a">1</span></td><td class="st"><b>Liegestütz</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Wdh.</td><td class="box">Wdh.</td></tr><tr><td class="n"><span class="stnum" style="background:#d9822b">2</span></td><td class="st"><b>Sit-ups</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Wdh.</td><td class="box">Wdh.</td></tr><tr><td class="n"><span class="stnum" style="background:#b8860b">3</span></td><td class="st"><b>Rückenheben</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Wdh.</td><td class="box">Wdh.</td></tr><tr><td class="n"><span class="stnum" style="background:#c43d74">4</span></td><td class="st"><b>Seitsprung über die Linie</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Sprünge</td><td class="box">Sprünge</td></tr><tr><td class="n"><span class="stnum" style="background:#2f6bd8">5</span></td><td class="st"><b>Kniebeugen</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Wdh.</td><td class="box">Wdh.</td></tr><tr><td class="n"><span class="stnum" style="background:#0f8a8a">6</span></td><td class="st"><b>Schulter-Tippen im Stütz</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Tipps</td><td class="box">Tipps</td></tr><tr><td class="n"><span class="stnum" style="background:#2f8f6b">7</span></td><td class="st"><b>Burpees</b><span>Anzahl in 30 Sekunden</span></td><td class="box">Wdh.</td><td class="box">Wdh.</td></tr><tr><td class="n"><span class="stnum" style="background:#7a4fd6">8</span></td><td class="st"><b>Pendellauf 4 × 9 m</b><span>Zeit, der Lehrer stoppt</span></td><td class="box lehrer" colspan="2">Zeit trägt der Lehrer ein</td></tr></tbody></table>
+    <div class="lzfoot">Wer übt, zählt nicht. Der Partner zählt laut und schreibt den Wert sofort auf. Bei Streit: Hand heben, der Lehrer entscheidet.</div>
+  </section></div>
+</div></main>
+<footer class="foot"><div class="wrap"><span>Sport Klasse 8 · Fitness-Check · Note Fitness und Kraft</span><span>Richtwerte: eigene Werte für 14-jährige Jungen, keine amtliche Tabelle</span></div></footer>
+</body>
+</html>

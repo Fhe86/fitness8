@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fitness-Check Klasse 8: Bewertung</title>
+<meta name="description" content="Bewertungsbogen mit Punkten und Note, am iPad ausfüllbar oder zum Drucken.">
+<meta name="theme-color" content="#fff8ee">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fitness 8">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="fitness.css">
+<style>
+.fc-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:24px 0 10px}
+.fc-tools .info{font-size:.92rem;color:var(--ink-soft);flex:1 1 300px}
+.fc-scroll{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card)}
+table.fb{width:100%;border-collapse:collapse;font-size:14px;min-width:1150px}
+table.fb th{padding:8px 4px;font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:#fff;text-align:center}
+table.fb th.name{text-align:left;padding-left:12px;background:var(--ink)}
+table.fb th small{display:block;font-weight:500;text-transform:none;letter-spacing:0;opacity:.9}
+table.fb th.dark{background:var(--ink)}
+table.fb td{border-top:1px solid var(--line);padding:4px 3px;text-align:center}
+table.fb td.nr{width:28px;color:var(--ink-soft);font-size:12px}
+table.fb input{width:100%;min-width:48px;height:40px;font:inherit;font-size:16px;text-align:center;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+table.fb input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+table.fb input.name{text-align:left;padding-left:10px;min-width:130px}
+table.fb input[aria-invalid="true"]{border-color:#c0392b;background:#fdecea}
+table.fb td.p{width:30px;font-weight:700;color:var(--ink-soft);border-right:1px solid var(--line)}
+table.fb td.sum{font-weight:800;font-size:17px;width:60px}
+table.fb td.note{font-weight:800;font-size:22px;width:60px;color:var(--accent)}
+.fc-legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:20px}
+.fc-legend .st{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:14px;padding:10px 12px;font-size:13px}
+.fc-legend .st b{display:block;font-size:14px;margin-bottom:4px}
+.fc-legend table{border-collapse:collapse;width:100%}
+.fc-legend td{padding:2px 0}
+.fc-legend td:last-child{text-align:right;font-weight:700}
+.fc-legend .key{border-top-color:var(--ink)}
+.fc-rules{font-size:.9rem;color:var(--ink-soft);margin-top:12px}
+.print-only{display:none}
+@media print{
+  @page{size:A4 landscape;margin:8mm}
+  .page-head,.steps-3,.fc-tools,.nav,footer.foot{display:none!important}
+  .print-only{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2.5px solid var(--accent);padding-bottom:4px;margin-bottom:6px}
+  .print-only h1{font-size:18pt;margin:0}
+  .print-only span{font-size:10pt;color:var(--ink-soft)}
+  main .wrap{width:100%}
+  .fc-scroll{border:none;border-radius:0;overflow:visible}
+  table.fb{min-width:0;font-size:9pt}
+  table.fb th{padding:3px 1px;font-size:7pt}
+  table.fb td{padding:0 1px;height:7.4mm;border:1px solid #cfc8c0}
+  table.fb td.p{width:6mm}
+  table.fb input{border:none;height:auto;min-width:0;font-size:10pt;background:transparent}
+  table.fb input.name{min-width:0}
+  table.fb td.note{font-size:14pt}
+  .fc-legend{grid-template-columns:repeat(9,1fr);gap:3px;margin-top:4px}
+  .fc-legend .st{padding:3px 4px;font-size:7pt;border-radius:6px;border-top-width:3px}
+  .fc-legend .st b{font-size:7.5pt;margin-bottom:2px}
+  .fc-rules{font-size:7.5pt;margin-top:3px}
+}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+<a class="brand" href="index.html"><img src="icon.svg" alt="" width="30" height="30">Fitness-Check <b>8</b></a>
+<nav aria-label="Hauptnavigation"><ul><li><a class="link" href="index.html">Stunde</a></li><li><a class="link" href="halle.html">Halle</a></li><li><a class="link" href="stationskarten.html">Stationen</a></li><li><a class="link" href="timer.html">Timer</a></li><li><a class="link" href="bewertung.html" aria-current="page">Bewertung</a></li></ul></nav>
+</div></header>
+<main class="fit"><div class="wrap">
+<div class="page-head"><div class="crumb"><a href="index.html">Fitness-Check Klasse 8</a> &nbsp;/&nbsp; Bewertung</div><h1>Bewertungsbogen</h1><p class="goal">Messwerte eintippen, Punkte und Note rechnet die Seite. Oder leer auf eine Seite A4 quer drucken und von Hand ausfüllen.</p><div class="facts"><span class="tag">16 Schüler, erweiterbar bis 20</span><span class="tag">8 Stationen × 4 Punkte</span><span class="tag">Notenschlüssel der Schule</span></div></div><div class="steps-3"><div class="panel"><b class="big">1</b><h3>Messwert eintragen</h3><p>Wiederholungen, Sprünge oder Sekunden vom Laufzettel. Komma oder Punkt gehen beide.</p></div><div class="panel"><b class="big">2</b><h3>Punkte kommen von selbst</h3><p>Jede Station gibt 1 bis 4 Punkte nach den Richtwerten unten. "x" heißt verweigert, das gibt 0 Punkte.</p></div><div class="panel"><b class="big">3</b><h3>Note steht rechts</h3><p>Erst wenn alle 8 Werte da sind. Fehlt ein Wert, bleibt die Note leer: Nachtermin.</p></div></div><div class="fc-tools no-print"><button type="button" class="btn btn-ghost" id="mehr">+ Schüler</button><button type="button" class="btn btn-ghost" id="leeren">Bogen leeren</button><button type="button" class="btn btn-primary" onclick="window.print()">Drucken</button><span class="info">Alles bleibt nur auf diesem Gerät gespeichert, nichts geht ins Internet.</span></div><div class="print-only"><h1>Bewertungsbogen Fitness-Check · Sport Klasse 8</h1><span>Datum: ______________ &nbsp; 32 Punkte gesamt</span></div><div class="fc-scroll"><table class="fb" id="bogen"><thead><tr><th class="name" colspan="2">Name</th><th colspan="2" style="background:#e0453a">1 Liegestütz<small>Wdh.</small></th><th colspan="2" style="background:#d9822b">2 Sit-ups<small>Wdh.</small></th><th colspan="2" style="background:#b8860b">3 Rücken<small>Wdh.</small></th><th colspan="2" style="background:#c43d74">4 Seitsprung<small>Sprünge</small></th><th colspan="2" style="background:#2f6bd8">5 Kniebeugen<small>Wdh.</small></th><th colspan="2" style="background:#0f8a8a">6 Schulter-Tippen<small>Tipps</small></th><th colspan="2" style="background:#2f8f6b">7 Burpees<small>Wdh.</small></th><th colspan="2" style="background:#7a4fd6">8 Pendellauf<small>s</small></th><th class="dark">Summe</th><th class="dark">Note</th></tr></thead><tbody></tbody></table></div><div class="fc-legend"><div class="st" style="--c:#e0453a"><b>1 Liegestütz</b><table><tr><td>ab 20 Wdh.</td><td>4 P</td></tr><tr><td>15 bis 19</td><td>3 P</td></tr><tr><td>10 bis 14</td><td>2 P</td></tr><tr><td>unter 10</td><td>1 P</td></tr></table></div><div class="st" style="--c:#d9822b"><b>2 Sit-ups</b><table><tr><td>ab 27 Wdh.</td><td>4 P</td></tr><tr><td>22 bis 26</td><td>3 P</td></tr><tr><td>17 bis 21</td><td>2 P</td></tr><tr><td>unter 17</td><td>1 P</td></tr></table></div><div class="st" style="--c:#b8860b"><b>3 Rückenheben</b><table><tr><td>ab 26 Wdh.</td><td>4 P</td></tr><tr><td>21 bis 25</td><td>3 P</td></tr><tr><td>16 bis 20</td><td>2 P</td></tr><tr><td>unter 16</td><td>1 P</td></tr></table></div><div class="st" style="--c:#c43d74"><b>4 Seitsprung über die Linie</b><table><tr><td>ab 72 Sprünge</td><td>4 P</td></tr><tr><td>60 bis 71</td><td>3 P</td></tr><tr><td>48 bis 59</td><td>2 P</td></tr><tr><td>unter 48</td><td>1 P</td></tr></table></div><div class="st" style="--c:#2f6bd8"><b>5 Kniebeugen</b><table><tr><td>ab 32 Wdh.</td><td>4 P</td></tr><tr><td>27 bis 31</td><td>3 P</td></tr><tr><td>22 bis 26</td><td>2 P</td></tr><tr><td>unter 22</td><td>1 P</td></tr></table></div><div class="st" style="--c:#0f8a8a"><b>6 Schulter-Tippen im Stütz</b><table><tr><td>ab 40 Tipps</td><td>4 P</td></tr><tr><td>33 bis 39</td><td>3 P</td></tr><tr><td>26 bis 32</td><td>2 P</td></tr><tr><td>unter 26</td><td>1 P</td></tr></table></div><div class="st" style="--c:#2f8f6b"><b>7 Burpees</b><table><tr><td>ab 14 Wdh.</td><td>4 P</td></tr><tr><td>11 bis 13</td><td>3 P</td></tr><tr><td>8 bis 10</td><td>2 P</td></tr><tr><td>unter 8</td><td>1 P</td></tr></table></div><div class="st" style="--c:#7a4fd6"><b>8 Pendellauf 4 × 9 m</b><table><tr><td>bis 10,2 s</td><td>4 P</td></tr><tr><td>bis 10,8 s</td><td>3 P</td></tr><tr><td>bis 11,5 s</td><td>2 P</td></tr><tr><td>über 11,5 s</td><td>1 P</td></tr></table></div><div class="st key"><b>Notenschlüssel (32 P)</b><table><tr><td>Note 1</td><td>32 bis 29</td></tr><tr><td>Note 2</td><td>28,5 bis 26</td></tr><tr><td>Note 3</td><td>25,5 bis 19,5</td></tr><tr><td>Note 4</td><td>19 bis 13</td></tr><tr><td>Note 5</td><td>12,5 bis 5,5</td></tr><tr><td>Note 6</td><td>5 bis 0</td></tr></table></div></div><p class="fc-rules">Unter der untersten Grenze gibt es 1 Punkt, wenn der Versuch durchgezogen wurde. 0 Punkte nur bei Verweigerung oder Abbruch ("x"). Eigene Richtwerte für 14-jährige Jungen (8. Klasse), keine amtliche Tabelle.</p>
+<script>
+(function () {
+  "use strict";
+  var STATIONEN = [{"nr": 1, "richtung": "hoch", "grenzen": [20, 15, 10], "einheit": "Wdh."}, {"nr": 2, "richtung": "hoch", "grenzen": [27, 22, 17], "einheit": "Wdh."}, {"nr": 3, "richtung": "hoch", "grenzen": [26, 21, 16], "einheit": "Wdh."}, {"nr": 4, "richtung": "hoch", "grenzen": [72, 60, 48], "einheit": "Spr\u00fcnge"}, {"nr": 5, "richtung": "hoch", "grenzen": [32, 27, 22], "einheit": "Wdh."}, {"nr": 6, "richtung": "hoch", "grenzen": [40, 33, 26], "einheit": "Tipps"}, {"nr": 7, "richtung": "hoch", "grenzen": [14, 11, 8], "einheit": "Wdh."}, {"nr": 8, "richtung": "tief", "grenzen": [10.2, 10.8, 11.5], "einheit": "s"}];
+  var SCHLUESSEL = [[1, 29], [2, 26], [3, 19.5], [4, 13], [5, 5.5], [6, 0]]; /* [Note, ab Punkten], Notenschluessel MSUSH */
+  var KEY = "fitness-check-8-bogen";
+  var START = 16, MAX = 20;
+  var tbody = document.querySelector("#bogen tbody");
+
+  function punkte(st, roh) {
+    var t = String(roh || "").trim().toLowerCase();
+    if (t === "") return null;
+    if (t === "x") return 0;
+    var v = Number(t.replace(",", "."));
+    if (!isFinite(v) || v < 0) return NaN;
+    var g = st.grenzen;
+    if (st.richtung === "hoch") return v >= g[0] ? 4 : v >= g[1] ? 3 : v >= g[2] ? 2 : 1;
+    if (v === 0) return NaN; /* 0 Sekunden ist ein Tippfehler */
+    return v <= g[0] ? 4 : v <= g[1] ? 3 : v <= g[2] ? 2 : 1;
+  }
+  function note(sum) {
+    for (var i = 0; i < SCHLUESSEL.length; i++) if (sum >= SCHLUESSEL[i][1]) return SCHLUESSEL[i][0];
+    return 6;
+  }
+  function zeile(r) {
+    var tr = document.createElement("tr");
+    tr.setAttribute("data-r", r);
+    var h = '<td class="nr">' + (r + 1) + '</td><td><input class="name" data-k="name" autocomplete="off" aria-label="Name Schüler ' + (r + 1) + '"></td>';
+    STATIONEN.forEach(function (st, i) {
+      h += '<td><input data-k="s' + i + '" inputmode="decimal" autocomplete="off" aria-label="Station ' + st.nr + ', Schüler ' + (r + 1) + ', ' + st.einheit + '"></td><td class="p" data-p="' + i + '"></td>';
+    });
+    tr.innerHTML = h + '<td class="sum"></td><td class="note"></td>';
+    tbody.appendChild(tr);
+    return tr;
+  }
+  function rechne(tr) {
+    var sum = 0, komplett = true, fehler = false, leer = true;
+    STATIONEN.forEach(function (st, i) {
+      var inp = tr.querySelector('[data-k="s' + i + '"]');
+      var cell = tr.querySelector('[data-p="' + i + '"]');
+      if (inp.value.trim() !== "") leer = false;
+      var p = punkte(st, inp.value);
+      if (p !== p) { inp.setAttribute("aria-invalid", "true"); cell.textContent = "?"; fehler = true; return; }
+      inp.removeAttribute("aria-invalid");
+      if (p === null) { cell.textContent = ""; komplett = false; return; }
+      cell.textContent = p; sum += p;
+    });
+    tr.querySelector(".sum").textContent = leer ? "" : (fehler ? "?" : String(sum));
+    tr.querySelector(".note").textContent = komplett && !fehler ? String(note(sum)) : "";
+  }
+  function speichern() {
+    var s = { rows: tbody.children.length, data: {} };
+    Array.prototype.forEach.call(tbody.children, function (tr) {
+      var row = {}, any = false;
+      tr.querySelectorAll("input").forEach(function (inp) {
+        if (inp.value !== "") { row[inp.getAttribute("data-k")] = inp.value; any = true; }
+      });
+      if (any) s.data[tr.getAttribute("data-r")] = row;
+    });
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) { /* privater Modus: ohne Speichern weiter */ }
+  }
+  function laden() {
+    var s = null;
+    try { s = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { s = null; }
+    var n = s && s.rows ? Math.min(MAX, Math.max(START, s.rows)) : START;
+    tbody.innerHTML = "";
+    for (var r = 0; r < n; r++) {
+      var tr = zeile(r), d = s && s.data && s.data[r];
+      if (d) tr.querySelectorAll("input").forEach(function (inp) {
+        var v = d[inp.getAttribute("data-k")];
+        if (typeof v === "string") inp.value = v;
+      });
+      rechne(tr);
+    }
+    document.getElementById("mehr").disabled = n >= MAX;
+  }
+  tbody.addEventListener("input", function (e) { rechne(e.target.closest("tr")); speichern(); });
+  document.getElementById("mehr").addEventListener("click", function () {
+    if (tbody.children.length >= MAX) return;
+    rechne(zeile(tbody.children.length));
+    speichern();
+    this.disabled = tbody.children.length >= MAX;
+  });
+  document.getElementById("leeren").addEventListener("click", function () {
+    if (!window.confirm("Alle Namen und Werte auf diesem Gerät löschen?")) return;
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    laden();
+  });
+  /* Namen per Link: bewertung.html#namen=Name1;Name2 ... Der Teil nach # geht nie an den Server.
+     Eingetragen wird nur in leere Namensfelder, danach verschwindet die Liste aus der Adresszeile. */
+  function namenAusLink() {
+    var m = location.hash.match(/^#namen=(.*)$/);
+    if (!m) return;
+    var liste;
+    try { liste = decodeURIComponent(m[1]).split(";"); } catch (e) { liste = []; }
+    liste = liste.map(function (n) { return n.trim(); }).filter(Boolean).slice(0, MAX);
+    while (tbody.children.length < liste.length) rechne(zeile(tbody.children.length));
+    liste.forEach(function (n, i) {
+      var inp = tbody.children[i].querySelector('[data-k="name"]');
+      if (inp.value.trim() === "") inp.value = n;
+    });
+    document.getElementById("mehr").disabled = tbody.children.length >= MAX;
+    speichern();
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+  }
+  laden();
+  namenAusLink();
+})();
+</script>
+</div></main>
+<footer class="foot"><div class="wrap"><span>Sport Klasse 8 · Fitness-Check · Note Fitness und Kraft</span><span>Richtwerte: eigene Werte für 14-jährige Jungen, keine amtliche Tabelle</span></div></footer>
+</body>
+</html>

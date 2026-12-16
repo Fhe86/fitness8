@@ -1,0 +1,22 @@
+/* Fitness-Check Klasse 8: Zusatz zu style.css (Fussball-Seite). Fachfarbe Sport: Korallrot. */
+main.fit{--accent:#e0453a;--accent-ink:#fff;--accent-soft:#fdecea;--ct:#e0453a;--cs:#fdecea}
+.brand b{color:#e0453a}
+main.fit .btn-primary{background:#e0453a;color:#fff}
+main.fit .btn-primary:hover{background:#c4372d}
+body{background:var(--bg) radial-gradient(900px 500px at 92% -8%,#ffd6cf 0,transparent 60%),radial-gradient(700px 420px at -6% 8%,#ffe7b8 0,transparent 60%) no-repeat}
+.tl-step.test{background:#fff;border-radius:var(--r-card);padding:26px 20px;border:2px solid #e0453a}
+.stnum{display:inline-flex;width:26px;height:26px;border-radius:50%;color:#fff;font-weight:800;font-size:.85rem;align-items:center;justify-content:center;vertical-align:middle;margin-right:6px}
+.rot{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.rot span{display:inline-flex;align-items:center;padding:4px 12px 4px 4px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:.9rem;font-weight:600}
+.plan-svg{width:100%;height:auto;display:block;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card)}
+.legend-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:.9rem;color:var(--ink-soft)}
+.legend-row i{display:inline-block;width:22px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
+.steps-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+@media (max-width:860px){.steps-3{grid-template-columns:1fr}}
+.steps-3 .panel b.big{display:block;font-size:2.2rem;color:#e0453a;line-height:1;margin-bottom:6px}
+h2.title.sm{font-size:clamp(1.5rem,3vw,2.1rem);margin-top:56px}
+@media print{
+  .tl-step.test{border-width:1.5px;padding:10px 12px}
+  .plan-svg{border:1px solid #ccc}
+  h2.title.sm{margin-top:16px;break-after:avoid}
+}
