@@ -361,14 +361,14 @@ ABLAUF = [
                  "Am Pendellauf zeigst du einmal den Weg: Linie antippen, viermal laufen.",
                  "Dann <b>Proberunde</b> mit dem Timer (Modus Probe): 10 Sekunden ausprobieren, 20 Sekunden weiter. Nur Technik, nicht zählen."],
          merk="Nur saubere Wiederholungen zählen."),
-    dict(zeit="30 bis 47", art="Test", titel="Der Fitness-Check", test=True,
+    dict(zeit="30 bis 43", art="Test", titel="Der Fitness-Check", test=True,
          aufbau="Jedes Duo an seiner Startstation, Laufzettel und Stift dabei. Timer im Modus Test, 8 Runden.",
-         punkte=["Jede Runde dauert 2 Minuten: <b>A testet 30 s</b>, 15 s Tausch, <b>B testet 30 s</b>, 45 s eintragen und eine Station weiter.",
+         punkte=["Jede Runde dauert 90 Sekunden: <b>A testet 30 s</b>, 15 s Tausch, <b>B testet 30 s</b>, 15 s Wert eintragen und eine Station weiter.",
                  "Du stehst die ganze Zeit an Station 8 mit der Stoppuhr. Das Duo, das bei dir ist, läuft nacheinander. Die Zeit trägst du sofort in den Bewertungsbogen ein.",
                  "Nach 8 Runden hat jedes Duo alle Stationen. Alle Stationen sind in jeder Runde besetzt, keiner wartet."],
          merk="Gegen die Uhr, nicht gegeneinander.",
          note="Die 30 Sekunden bei Station 8 sind Wartezeit. Der Lauf selbst dauert nur etwa 10 bis 11 Sekunden, deshalb schaffen A und B ihn locker in einer Runde. Von Station 8 aus siehst du die Stationen 1, 7 und 4 gut, die anderen nach Gehör."),
-    dict(zeit="47 bis 55", art="Pause", titel="Trinken und Laufzettel einsammeln",
+    dict(zeit="43 bis 55", art="Pause", titel="Trinken und Laufzettel einsammeln",
          aufbau="Bank an der Wand, Trinkflaschen.",
          punkte=["Laufzettel einsammeln und kurz auf Lücken prüfen.",
                  "Wer an einer Station unsauber gezählt wurde, darf sie jetzt <b>einmal unter deiner Aufsicht</b> wiederholen.",
@@ -408,7 +408,7 @@ PROBLEME = [
     "<b>Ohne Sportzeug oder verletzt:</b> Zähl-Kontrolle an Station 6 und 7 oder Schiedsrichter beim Burgball. Nachtermin für die Note.",
     "<b>Streit ums Zählen:</b> In der Trinkpause wird die Station unter deiner Aufsicht wiederholt.",
     "<b>Duo trödelt beim Wechsel:</b> Der Timer läuft weiter, die verlorene Zeit geht vom eigenen Versuch ab.",
-    "<b>Schummeln beim Zählen:</b> Du gehst in den 45 s Wechselzeit stichprobenartig vorbei und schaust auf die Laufzettel. Unrealistische Werte werden in der Pause wiederholt.",
+    "<b>Schummeln beim Zählen:</b> Du gehst in den 15 s Wechselzeit stichprobenartig vorbei und schaust auf die Laufzettel. Unrealistische Werte werden in der Pause wiederholt.",
 ]
 
 
@@ -435,7 +435,7 @@ def build_index():
     body = head_block(
         "Stunde", "Fitness-Check: eine Note in einer Doppelstunde",
         "Acht kurze Tests im Zirkel, die Duos zählen sich gegenseitig, du stoppst den Pendellauf. Danach wird gespielt. Ergibt die Note für Fitness und Kraft.",
-        ["90 Minuten", "16 Schüler, 8 Duos", "Halle", "Testzeit 16 Minuten", "Note: 8 × 4 = 32 Punkte"],
+        ["90 Minuten", "16 Schüler, 8 Duos", "Halle", "Testzeit 12 Minuten", "Note: 8 × 4 = 32 Punkte"],
         actions)
     body += (f'<div class="timeline">{"".join(steps)}</div>'
              f'<div class="aside-grid"><div class="panel"><h3>Material</h3><ul class="plain">{li(MATERIAL)}</ul></div>'

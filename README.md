@@ -26,7 +26,7 @@ Jede Karte und jeder Laufzettel sagt in einer Zeile, was genau 1 Wiederholung is
 | `index.html` | Stunde: Ablauf 90 min (Ketten-Fangen, Proberunde, Test 16 min, Burgball 8 gegen 8) |
 | `halle.html` | Halle: Aufbauplan Zirkel und Burgball |
 | `stationskarten.html` | Stationen: 8 Karten mit Bild, Schritten, Zählregel und Punkte-Treppe, 2 pro A4 (4 Seiten) |
-| `timer.html` | Timer: Probe (10 s) und Test (A 30 / Tausch 15 / B 30 / Weiter 45 s), 8 Runden |
+| `timer.html` | Timer: Probe (10 s) und Test (A 30 / Tausch 15 / B 30 / Weiter 15 s), 8 Runden |
 | `bewertung.html` | Bewertung: 16 Zeilen (bis 20), rechnet Punkte und Note, nur localStorage; leer auf 1 Seite A4 quer |
 | `laufzettel.html` | Laufzettel pro Duo, 2 pro A4 (5 Seiten = 8 Duos + 2 Ersatz) |
 
@@ -42,4 +42,4 @@ Jede Karte und jeder Laufzettel sagt in einer Zeile, was genau 1 Wiederholung is
 ## Nach dem Einsatz
 
 - Richtwerte prüfen: Wie viele Schüler lagen in welcher Punktstufe? Grenzen in `build.py` anpassen.
-- Timing prüfen: Reichen 45 s zum Eintragen und Weitergehen bei 8 Stationen?
+- Timing prüfen: Reichen 15 s zum Eintragen und Weitergehen bei 8 Stationen?
